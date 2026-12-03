@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Eventos | Estrutura para casamentos em Arraial d'Ajuda, Trancoso e Porto Seguro</title>
+<meta name="description" content="Estrutura completa para o seu casamento na Bahia: sonorização, iluminação, palco, tendas e painel de LED com equipamento próprio e equipe local em Arraial d'Ajuda, Trancoso e Porto Seguro.">
+<meta property="og:title" content="Arena Eventos | Estrutura para o seu casamento na Bahia">
+<meta property="og:description" content="Da cerimônia à última música, com equipamento próprio e equipe local em Arraial d'Ajuda, Trancoso e Porto Seguro.">
+<meta property="og:image" content="https://arena-festas.vercel.app/img/galeria/cerimonia.jpg">
+<meta property="og:locale" content="pt_BR">
+
+<!-- Google Tag Manager (mesmo contêiner da LP de festas) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-AW183306');</script>
+
+<script>
+  /* abertura: só liga com movimento; se os efeitos não subirem em 3,5 s, a página aparece normal */
+  (function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('abertura-on');
+  setTimeout(function(){if(!window.__efeitos){d.classList.remove('abertura-on');d.classList.add('abertura-fim')}},3500)})();
+</script>
+<style>.abertura{display:none}.abertura-on .abertura{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#000}</style>
+<link rel="stylesheet" href="../efeitos.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --noite:#000000;
+  --noite-2:#141414;
+  --sal:#FFFFFF;
+  --tinta:#0A0A0A;
+  --ambar:#F2C230;
+  --ouro-metal:linear-gradient(135deg,#FFE58A 0%,#F2C230 32%,#D9A21B 58%,#FFE27A 82%,#E8B226 100%);
+  --espuma:#BDBDBD;
+  --linha-escura:rgba(255,255,255,.16);
+  --linha-clara:rgba(0,0,0,.14);
+  --display:'Unbounded',system-ui,sans-serif;
+  --texto:'Instrument Sans',system-ui,sans-serif;
+  --larg:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+*,*::before,*::after{min-width:0}
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+*{hyphens:manual;-webkit-hyphens:manual}
+h1,h2,h3,p,span,a,li,label,legend{word-break:normal;overflow-wrap:normal}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:var(--sal);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--larg);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,5.4vw,2.75rem);font-weight:800;max-width:20ch}
+.lead{font-size:1.1875rem;max-width:56ch}
+
+/* Botões */
+.btn{transition:background-position .4s ease,transform .15s ease,box-shadow .15s ease;display:inline-flex;align-items:center;gap:.5em;font-family:var(--texto);font-weight:600;font-size:1.0625rem;text-decoration:none;border:0;cursor:pointer;padding:16px 28px;border-radius:999px;background:var(--ouro-metal);background-size:200% 100%;background-position:0 0;color:var(--tinta);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{background-position:100% 0;transform:translateY(-1px);box-shadow:0 6px 24px rgba(242,194,48,.35)}
+.btn-ghost{background:transparent!important;color:var(--sal);box-shadow:inset 0 0 0 2px var(--linha-escura)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--espuma)}
+
+/* ---------- HERO com treliça de refletores ---------- */
+.hero{background:var(--noite);color:var(--sal);position:relative;overflow:hidden;padding-bottom:88px;min-height:min(92vh,860px);display:flex;flex-direction:column}
+.hero>.wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;width:100%}
+.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#000 8%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.35) 75%,rgba(0,0,0,.6))}
+.topo{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:relative;z-index:3}
+.marca{font-family:var(--display);font-weight:800;font-size:1.125rem;text-decoration:none;letter-spacing:.02em}
+.marca img{height:32px;width:auto}
+.topo a.zap{font-weight:600;font-size:.9375rem;text-decoration:none;color:var(--espuma)}
+.topo a.zap:hover{color:var(--sal)}
+
+
+.hero-corpo{margin-top:auto;padding-top:120px}
+.hero h1{font-size:clamp(1.875rem,7.4vw,4.75rem);font-weight:800;max-width:14ch;margin-bottom:28px}
+.hero .lead{color:var(--espuma);margin-bottom:36px}
+.hero .lead strong{color:var(--sal);font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.cidades{margin-top:56px;color:var(--espuma);font-size:.9375rem;display:flex;flex-wrap:wrap;gap:8px 28px}
+.cidades li{list-style:none;display:flex;align-items:center;gap:10px}
+.cidades li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ambar)}
+
+/* ---------- PARA QUEM ---------- */
+.secao{padding:96px 0}
+.publicos{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:2px solid var(--tinta)}
+.publico{padding:28px 28px 8px 0}
+.publico+.publico{padding-left:28px;border-left:1px solid var(--linha-clara)}
+.publico h3{font-size:1.25rem;font-weight:600;margin-bottom:12px}
+.publico p{color:#4A4A4A;max-width:34ch}
+
+/* ---------- CATÁLOGO ---------- */
+.catalogo{background:var(--noite-2);color:var(--sal)}
+.catalogo .lead{color:var(--espuma);margin-top:20px}
+.grupo-titulo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:64px 0 0;padding-bottom:16px;border-bottom:2px solid var(--ambar)}
+.grupo-titulo h3{font-size:1.375rem;font-weight:600}
+.grupo-titulo p{color:var(--espuma);font-size:.9375rem}
+.rider{list-style:none}
+.rider li{display:grid;grid-template-columns:200px minmax(150px,1fr) 2fr 1.3fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--linha-escura);align-items:center}
+.rider .foto{width:200px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#000}
+.rider .sem-foto{display:grid;place-items:center;border:1px solid var(--linha-escura)}
+.rider .sem-foto svg{width:44px;height:44px}
+.rider .nome{font-family:var(--display);font-size:clamp(1.375rem,2.6vw,1.875rem);font-weight:600}
+.rider .desc{color:#E6E6E6;max-width:48ch}
+.rider .uso{color:var(--espuma);font-size:.9375rem}
+.rider .uso b{display:block;color:var(--ambar);font-weight:600;font-size:.875rem;margin-bottom:2px}
+
+/* ---------- FOTO COM PONTOS ---------- */
+.explorar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"foto ." "foto dica" "foto painel" "foto .";grid-template-rows:1fr auto auto 1fr;column-gap:48px;align-items:start;margin-top:48px}
+.explorar-foto{grid-area:foto}.explorar-dica{grid-area:dica;align-self:end}.explorar-painel{grid-area:painel}
+.explorar-foto{position:relative;border-radius:16px;overflow:hidden;max-width:520px;width:100%;justify-self:center}
+.explorar-foto img{width:100%;height:auto;display:block}
+.ponto{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;padding:0;
+  background:var(--ouro-metal);color:#0A0A0A;font:600 1.5rem/1 var(--texto);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.ponto::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ambar);animation:pulso 2s ease-out infinite;pointer-events:none}
+.ponto span{transition:transform .3s cubic-bezier(.22,1,.36,1);margin-top:-2px}
+.ponto:hover{transform:translate(-50%,-50%) scale(1.1)}
+.ponto.ativo{background:#fff}
+.ponto.ativo span{transform:rotate(45deg)}
+.ponto.ativo::before{animation:none;opacity:0}
+@keyframes pulso{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.explorar-dica{display:flex;align-items:center;gap:12px;color:var(--espuma);font-size:.9375rem;margin-bottom:24px}
+.explorar-pulso{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ambar);box-shadow:0 0 0 0 rgba(242,194,48,.6);animation:pulsoDot 2s ease-out infinite}
+@keyframes pulsoDot{to{box-shadow:0 0 0 12px rgba(242,194,48,0)}}
+.explorar-conteudo{min-height:220px}
+.explorar-conteudo h3{font-size:clamp(1.375rem,2.6vw,1.875rem);font-weight:600;margin-bottom:14px}
+.explorar-conteudo p{color:#E6E6E6;max-width:44ch}
+.explorar-conteudo .uso{color:var(--espuma);font-size:.9375rem;margin-top:14px}
+.explorar-conteudo .uso b{display:block;color:var(--ambar);font-weight:600;font-size:.875rem}
+.explorar-conteudo .btn{margin-top:24px}
+.explorar-conteudo.troca{animation:trocaCard .45s cubic-bezier(.22,1,.36,1)}
+@keyframes trocaCard{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- FIM DE ANO ---------- */
+.dezembro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.calendario{background:var(--noite);color:var(--sal);border-radius:20px;padding:32px}
+.calendario h3{font-size:1.125rem;font-weight:600;margin-bottom:6px}
+.calendario .dica{color:var(--espuma);font-size:.9375rem;margin-bottom:18px}
+.campo.destaque input{border-color:var(--ambar);box-shadow:0 0 0 3px rgba(242,194,48,.3)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:.875rem;text-align:center}
+.dias span,.dias button{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;color:var(--espuma)}
+.dias button{font:inherit;font-size:.9375rem;background:transparent;border:1px solid var(--linha-escura);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.dias button:hover{border-color:var(--ambar);color:var(--sal);transform:translateY(-1px)}
+.dias button:disabled{opacity:.3;cursor:not-allowed;transform:none;border-color:transparent}
+.dias button.escolhido{outline:2px solid var(--sal);outline-offset:2px}
+.dias .sem{font-weight:600;color:#8A8A8A;aspect-ratio:auto;padding-bottom:4px}
+.dias .cheio{background:var(--ouro-metal);border-color:transparent;color:var(--tinta);font-weight:600}
+.dias .vazio{visibility:hidden}
+.legenda{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:.875rem;color:var(--espuma)}
+.legenda i{width:14px;height:14px;border-radius:4px;background:var(--ouro-metal);flex:none;display:inline-block}
+
+.galeria-sec{background:#000;color:var(--sal);overflow:hidden}
+.galeria-sec .lead{color:var(--espuma);margin-top:20px}
+.gal-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.gal-nav{display:flex;gap:10px;flex:none}
+.gal-nav button,.gal-seta{width:52px;height:52px;border-radius:50%;border:1px solid var(--linha-escura);background:transparent;color:var(--sal);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+.gal-nav button:hover,.gal-seta:hover{border-color:var(--ambar);background:rgba(242,194,48,.08)}
+.gal-nav svg,.gal-seta svg{width:22px;height:22px}
+.gal-trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:40px;padding:0 max(24px,calc((100vw - var(--larg))/2 + 24px));scroll-padding:0 max(24px,calc((100vw - var(--larg))/2 + 24px));cursor:grab;user-select:none;-webkit-user-select:none}
+.gal-trilho::-webkit-scrollbar{display:none}
+.gal-trilho.arrastando{cursor:grabbing;scroll-snap-type:none}
+.gal-item{flex:0 0 clamp(240px,26vw,340px);aspect-ratio:3/4;border:0;padding:0;border-radius:16px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in;background:#111;position:relative}
+.gal-item.largo{flex-basis:clamp(420px,46vw,600px);aspect-ratio:auto}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-item video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gal-video::after{content:"";position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/14px no-repeat}
+.gal-zoom{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:56px 72px}
+.gal-zoom[hidden]{display:none}
+.gal-zoom img,.gal-zoom video{max-width:100%;max-height:calc(100vh - 140px);border-radius:12px;object-fit:contain}
+.gal-zoom [hidden]{display:none}
+.gal-fechar{position:absolute;top:16px;right:20px;width:48px;height:48px;border:0;background:transparent;color:#fff;font-size:2.25rem;cursor:pointer}
+.gal-seta{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4)}
+.gal-seta.ant{left:16px}.gal-seta.prox{right:16px}
+.gal-legenda{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:var(--espuma);font-size:.9375rem;padding:0 24px}
+
+/* ---------- DEPOIMENTOS ---------- */
+.depo{background:var(--noite);color:var(--sal)}
+.depo .lead{color:var(--espuma);margin-top:20px}
+.depo-lista{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:48px;padding-bottom:12px;scrollbar-width:thin}
+.depo-card{flex:0 0 clamp(280px,30%,340px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px}
+.depo-video{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#141414;border:1px solid var(--linha-escura)}
+.depo-video iframe,.depo-video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.depo-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;cursor:pointer;color:var(--sal);
+  background:radial-gradient(circle at 50% 45%,rgba(242,194,48,.18),transparent 60%),#0d0d0d}
+.depo-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.depo-play span{position:relative;width:72px;height:72px;border-radius:50%;background:var(--ouro-metal);display:grid;place-items:center;box-shadow:0 8px 30px rgba(242,194,48,.35);transition:transform .15s}
+.depo-play:hover span{transform:scale(1.06)}
+.depo-play svg{width:26px;height:26px;margin-left:4px}
+.depo-play em{position:absolute;bottom:24px;font-style:normal;font-weight:600;font-size:.9375rem;color:var(--sal)}
+.depo-ig{aspect-ratio:auto;height:600px;background:#fff;border:0}
+.depo-ig iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.depo-lista{justify-content:flex-start}
+.depo-card h3{font-size:1.0625rem;font-weight:600}
+.depo-card p{color:var(--espuma);font-size:.9375rem}
+
+.depo-lista:empty{display:none}
+.coments{margin-top:56px;display:flex;flex-direction:column;gap:20px}
+.coments-linha{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain;padding:2px max(24px,calc((100vw - var(--larg))/2 + 24px));scroll-padding:0 max(24px,calc((100vw - var(--larg))/2 + 24px));scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.coments-linha .coment{scroll-snap-align:start}
+.coments-linha.arrastando{scroll-snap-type:none}
+.coments-linha::-webkit-scrollbar{display:none}
+.coments-linha.arrastando{cursor:grabbing}
+.coments-linha a{-webkit-user-drag:none}
+.coments-dica{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--espuma);font-size:.875rem;margin-top:4px}
+.coments-dica svg{width:18px;height:18px}
+.coment{width:340px;flex:none;background:#111;border:1px solid var(--linha-escura);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.coment blockquote{font-size:1.0625rem;line-height:1.55;color:#EDEDED;position:relative;padding-top:28px}
+.coment blockquote::before{content:"\201C";position:absolute;top:-14px;left:-2px;font-family:var(--display);font-size:3.5rem;line-height:1;background:var(--ouro-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.coment-autor{display:flex;align-items:center;gap:12px}
+.coment-avatar{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;background:#222;box-shadow:0 0 0 2px #111,0 0 0 3px rgba(242,194,48,.7)}
+.coments-copia{display:contents}
+.coment-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.coment-curtido{display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--espuma);margin-top:-6px}
+.coment-curtido svg{width:14px;height:14px}
+a.coment-fonte{text-decoration:none;color:var(--ambar);font-weight:600}
+a.coment-fonte:hover{text-decoration:underline}
+.coment-nome{font-weight:600;font-size:.9375rem;display:flex;align-items:center;gap:5px}
+.coment-nome svg{width:15px;height:15px;flex:none}
+.coment-fonte{color:var(--espuma);font-size:.8125rem;display:flex;align-items:center;gap:6px}
+.coment-fonte svg{width:13px;height:13px}
+
+
+/* ---------- COMO FUNCIONA ---------- */
+.passos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.passos li{counter-increment:p;position:relative;padding-top:64px}
+.passos li::before{content:counter(p);position:absolute;top:0;left:0;font-family:var(--display);font-weight:800;font-size:2.5rem;color:var(--ambar);-webkit-text-stroke:1px var(--tinta)}
+.passos h3{font-size:1.125rem;font-weight:600;margin-bottom:8px}
+.passos p{color:#4A4A4A}
+
+/* ---------- INSTAGRAM ---------- */
+.insta{background:var(--noite-2);color:var(--sal)}
+.insta-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
+.insta .arroba{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,3.4vw,2rem);margin:16px 0 20px}
+.insta .arroba a{text-decoration:none;background:var(--ouro-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.insta p{color:var(--espuma);max-width:44ch;margin-bottom:32px}
+.insta .btn svg{width:20px;height:20px}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.feed a{display:block;aspect-ratio:1;overflow:hidden;border-radius:6px}
+.feed img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease,opacity .3s}
+.feed a:hover img{transform:scale(1.05);opacity:.85}
+
+/* ---------- FORMULÁRIO ---------- */
+.orcamento{background:var(--noite);color:var(--sal)}
+.orc-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:64px}
+.orcamento .lead{color:var(--espuma);margin-top:20px}
+.alt-zap{margin-top:32px;color:var(--espuma);font-size:.9375rem}
+.alt-zap a{color:var(--ambar);font-weight:600}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.campo{display:flex;flex-direction:column;gap:8px}
+.campo.cheia{grid-column:1/-1}
+label,legend{font-weight:600;font-size:.9375rem}
+.opc{font-weight:400;color:var(--espuma)}
+input,select{font:inherit;min-width:0;max-width:100%;-webkit-appearance:none;color:var(--sal);background:var(--noite-2);border:1px solid var(--linha-escura);border-radius:12px;padding:14px 16px;width:100%}
+input::placeholder{color:#8A8A8A}
+input:focus,select:focus{outline:none;border-color:var(--ambar);box-shadow:0 0 0 3px rgba(242,194,48,.25)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--espuma) 50%),linear-gradient(135deg,var(--espuma) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+input[type=date]{color-scheme:dark;display:block;min-height:52px}
+fieldset{border:0;grid-column:1/-1}
+legend{margin-bottom:12px}
+.marcar{display:flex;flex-wrap:wrap;gap:10px}
+.marcar label{font-weight:500;cursor:pointer;position:relative}
+.marcar input{position:absolute;opacity:0;width:1px;height:1px}
+.marcar span{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid var(--linha-escura);transition:background .15s,border-color .15s,color .15s}
+.marcar input:checked+span{background:var(--ouro-metal);border-color:var(--ambar);color:var(--tinta)}
+.outros{display:flex;flex-direction:column;gap:8px;margin-top:16px;animation:abreOutros .35s cubic-bezier(.22,1,.36,1)}
+.outros[hidden]{display:none}
+@keyframes abreOutros{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.marcar input:focus-visible+span{outline:3px solid var(--ambar);outline-offset:2px}
+.enviar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
+.privacidade{font-size:.8125rem;color:#8A8A8A;max-width:40ch}
+.erro{grid-column:1/-1;color:#FFB4A8;font-weight:500;display:none}
+.erro.ver{display:block}
+.sucesso{display:none;background:var(--noite-2);border:1px solid var(--ambar);border-radius:20px;padding:36px}
+.sucesso.ver{display:block}
+.sucesso h3{font-size:1.5rem;font-weight:600;margin-bottom:12px}
+.sucesso p{color:var(--espuma);margin-bottom:24px}
+
+/* ---------- RODAPÉ ---------- */
+footer{border-top:1px solid var(--linha-escura);background:#000;color:var(--espuma);padding:48px 0;font-size:.9375rem}
+.rod{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center}
+.rod .frase{font-family:var(--display);color:var(--sal);font-size:1.125rem}
+.rod nav{display:flex;gap:24px;flex-wrap:wrap}
+.rod a{text-decoration:none}
+.rod a:hover{color:var(--sal)}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:860px){
+  .secao{padding:72px 0}
+  .publicos{grid-template-columns:1fr}
+  .publico,.publico+.publico{padding:24px 0;border-left:0;border-bottom:1px solid var(--linha-clara)}
+  .rider li{grid-template-columns:1fr;gap:10px;padding:24px 0}
+  .rider .foto{width:100%;aspect-ratio:16/9}
+  .rider .sem-foto{display:none}
+  .galeria{grid-template-columns:1fr 1fr}
+  .galeria img{height:220px}
+  .galeria img:nth-child(2){grid-column:1/-1;order:-1}
+  .hero{min-height:100svh}
+  .gal-nav{display:none}
+  .gal-item{flex-basis:72vw}
+  .gal-item.largo{flex-basis:88vw}
+  .gal-trilho{padding:0 20px;scroll-padding:0 20px;margin-top:28px}
+  .gal-zoom{padding:56px 12px}
+  .gal-seta{width:44px;height:44px}
+  .coment{width:280px;padding:20px}
+  .coment blockquote{font-size:1rem}
+  .coments{margin-top:40px}
+  .coments-linha{padding:2px 20px;scroll-padding:0 20px}
+  .explorar{grid-template-columns:1fr;grid-template-areas:"dica" "foto" "painel";grid-template-rows:auto;gap:20px}
+  .explorar-dica{margin-bottom:0}
+  .explorar-conteudo{min-height:0}
+  .ponto{width:40px;height:40px}
+  .insta-grid{grid-template-columns:1fr;gap:36px}
+  .hero-foto{height:62%;object-position:center 60%}
+  .hero::after{background:linear-gradient(to top,#000 42%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.1) 80%,rgba(0,0,0,.55))}
+  .hero-corpo{padding-top:200px}
+  .marca img{height:26px}
+  .wrap{padding:0 20px}
+  .rider .nome{font-size:1.375rem}
+  .dias{gap:4px}
+  .calendario{padding:20px}
+  .btn{padding:15px 24px}
+  .topo a.zap{font-size:.875rem}
+  .dezembro,.orc-grid{grid-template-columns:1fr;gap:40px}
+  .passos{grid-template-columns:1fr;gap:32px}
+  form{grid-template-columns:1fr}
+  .refletores .ref:nth-child(even){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+/* ---- casamento: seletor de mês e diferenciais ---- */
+.anos{display:flex;gap:8px;margin-bottom:16px}
+.anos button{font:inherit;font-size:.9375rem;font-weight:600;color:var(--espuma);background:transparent;border:1px solid var(--linha-escura);border-radius:999px;padding:8px 18px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.anos button[aria-pressed=true]{background:var(--sal);color:var(--tinta);border-color:var(--sal)}
+.dias.meses{grid-template-columns:repeat(3,1fr);gap:8px}
+.dias.meses button{aspect-ratio:auto;padding:16px 4px;font-size:1rem}
+.difs{list-style:none;margin-top:28px;display:grid;gap:14px}
+.difs li{display:flex;gap:14px;align-items:flex-start}
+.difs li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px 12px no-repeat,var(--ouro-metal)}
+.difs b{display:block;font-weight:600}
+.difs span{color:#555;font-size:.9375rem}
+.cheia-campo{grid-column:1/-1}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-AW183306" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="abertura" aria-hidden="true"><span class="abertura__brilho"></span><img class="abertura__logo" src="../logo-arena.png" alt=""></div>
+
+<header class="hero">
+  <img class="hero-foto" src="../img/galeria/cerimonia.jpg" alt="Cerimônia de casamento com altar de flores brancas e vista para o mar" fetchpriority="high">
+  <div class="wrap">
+    <div class="topo">
+      <a class="marca" href="#"><img src="../logo-arena.png" alt="Grupo Arena" width="150" height="24"></a>
+      <a class="zap" id="zapTopo" href="#">WhatsApp</a>
+    </div>
+    <div class="hero-corpo">
+      <h1>Seu casamento na Bahia com estrutura impecável.</h1>
+      <p class="lead"><strong>Sonorização, iluminação, palco, tendas e painel de LED</strong> com equipamento próprio e equipe local, da cerimônia à última música. Vocês vivem o dia, a Arena cuida da estrutura.</p>
+      <div class="acoes">
+        <a class="btn" href="#orcamento">Pedir orçamento</a>
+        <a class="btn btn-ghost" href="#catalogo">Ver a estrutura</a>
+      </div>
+      <ul class="cidades" aria-label="Onde atendemos">
+        <li>Arraial d'Ajuda</li><li>Trancoso</li><li>Porto Seguro</li><li>Caraíva e Santo André</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="faixa" aria-hidden="true"><div class="faixa__trilho"><span>Sonorização <i>✦</i> Iluminação <i>✦</i> Palco <i>✦</i> Tendas <i>✦</i> Painel de LED <i>✦</i> Brigadista <i>✦</i> </span><span>Sonorização <i>✦</i> Iluminação <i>✦</i> Palco <i>✦</i> Tendas <i>✦</i> Painel de LED <i>✦</i> Brigadista <i>✦</i> </span><span>Sonorização <i>✦</i> Iluminação <i>✦</i> Palco <i>✦</i> Tendas <i>✦</i> Painel de LED <i>✦</i> Brigadista <i>✦</i> </span></div></div>
+
+<main>
+  <section class="secao" aria-labelledby="t-publico">
+    <div class="wrap">
+      <h2 id="t-publico">Da cerimônia à última música.</h2>
+      <div class="publicos">
+        <div class="publico">
+          <h3>A cerimônia</h3>
+          <p>Som para todos ouvirem a entrada e os votos, microfone para o celebrante e luz para o altar quando o sol começa a se pôr.</p>
+        </div>
+        <div class="publico">
+          <h3>A recepção</h3>
+          <p>Tenda que protege os convidados do sol e da chuva e iluminação de ambiente para o jantar ter clima.</p>
+        </div>
+        <div class="publico">
+          <h3>A festa</h3>
+          <p>Palco para a banda ou o DJ, luz de pista e painel de LED para a noite render até o fim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao catalogo" id="catalogo" aria-labelledby="t-catalogo">
+    <div class="wrap">
+      <h2 id="t-catalogo">O que a Arena leva para o seu casamento.</h2>
+      <p class="lead">Escolham só o que precisam ou fechem a estrutura completa. Tudo é dimensionado depois que entendemos o local e o número de convidados.</p>
+
+      <div class="explorar">
+        <p class="explorar-dica"><span class="explorar-pulso" aria-hidden="true"></span>Toque nos pontos da foto para conhecer cada parte da estrutura.</p>
+        <figure class="explorar-foto">
+          <img src="../img/estrutura.jpg" alt="Palco com banda, iluminação, som e tenda montados pela Arena em festa noturna" loading="lazy">
+          <button type="button" class="ponto" data-ponto="iluminacao" style="--x:72.8%;--y:33.5%" aria-label="Iluminação"><span>+</span></button>
+          <button type="button" class="ponto" data-ponto="tenda" style="--x:40%;--y:16%" aria-label="Tenda"><span>+</span></button>
+          <button type="button" class="ponto" data-ponto="som" style="--x:6.5%;--y:54%" aria-label="Sonorização"><span>+</span></button>
+          <button type="button" class="ponto" data-ponto="palco" style="--x:55%;--y:79%" aria-label="Palco"><span>+</span></button>
+        </figure>
+        <div class="explorar-painel" id="explorarPainel" aria-live="polite">
+          <div class="explorar-conteudo" id="explorarConteudo">
+            <h3>Uma estrutura, uma equipe.</h3>
+            <p>Nesta noite, a Arena levou iluminação, som, palco e tenda para o mesmo evento, com a mesma equipe cuidando de tudo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grupo-titulo">
+        <h3>Estrutura própria</h3>
+        <p>Equipamento da Arena, operado pela nossa equipe</p>
+      </div>
+      <ul class="rider">
+        <li><img class="foto" src="../img/som-palco.jpg" alt="Palco sob tenda com caixas de som, retornos e instrumentos montados" loading="lazy"><span class="nome">Sonorização</span><span class="desc">Som para a cerimônia, o jantar e a pista, com microfone para os votos, discursos e brindes e um técnico acompanhando o casamento.</span><span class="uso"><b>Ideal para</b>cerimônia, festa com banda ou DJ</span></li>
+        <li><img class="foto" src="../img/iluminacao.jpg" alt="Refletores e feixes de luz coloridos sobre palco coberto por tenda" loading="lazy"><span class="nome">Iluminação</span><span class="desc">Luz para o altar ao entardecer, ambientação para o jantar e iluminação de pista depois que o sol se põe.</span><span class="uso"><b>Ideal para</b>casamentos ao pôr do sol, festas à noite</span></li>
+        <li><img class="foto" src="../img/palco.jpg" alt="Palco com bateria, painel de LED e iluminação montado sob tenda" loading="lazy"><span class="nome">Palco</span><span class="desc">Palco no tamanho certo para a banda, o DJ e as apresentações durante a festa.</span><span class="uso"><b>Ideal para</b>banda ao vivo, DJ, apresentações</span></li>
+        <li><img class="foto" src="../img/tendas.jpg" alt="Tenda montada na praia com bar, mesas e decoração" loading="lazy"><span class="nome">Tendas</span><span class="desc">Cobertura que protege os convidados de sol e chuva e transforma o jardim ou a praia no salão do casamento.</span><span class="uso"><b>Ideal para</b>casamento na praia, jardim, áreas abertas</span></li>
+        <li><img class="foto" src="../img/led.jpg" alt="Painel de LED sobre cabine de DJ em festa noturna" loading="lazy"><span class="nome">Painel de LED</span><span class="desc">Telão para a história do casal, vídeos dos padrinhos, transmissão ao vivo para quem não pôde vir e a identidade visual da festa.</span><span class="uso"><b>Ideal para</b>retrospectiva do casal, transmissão ao vivo</span></li>
+        <li><img class="foto" src="../img/brigadista.jpg" alt="Equipe de brigadistas da Arena com uniforme em festa noturna" loading="lazy" style="object-position:center 30%"><span class="nome">Brigadista</span><span class="desc">Profissional de prevenção e primeiros socorros presente durante todo o casamento.</span><span class="uso"><b>Ideal para</b>casamentos maiores, espaços que exigem segurança</span></li>
+      </ul>
+
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-longe">
+    <div class="wrap dezembro">
+      <div>
+        <h2 id="t-longe">Casar na Bahia, mesmo morando longe.</h2>
+        <p class="lead" style="margin-top:20px">Organizar tudo à distância gera dúvida: será que vai sair como planejado? Com a Arena, a estrutura inteira fica com uma empresa só, com sede na região.</p>
+        <ul class="difs">
+          <li><div><b>Estrutura completa</b><span>Som, luz, palco, tenda e LED num único projeto.</span></div></li>
+          <li><div><b>Equipamento próprio</b><span>Nada terceirizado de última hora.</span></div></li>
+          <li><div><b>Equipe local</b><span>Montagem, operação durante o casamento e desmontagem.</span></div></li>
+          <li><div><b>Fiel ao projeto</b><span>O que foi combinado é o que vocês encontram no dia.</span></div></li>
+        </ul>
+        <p style="margin-top:32px"><a class="btn" href="#orcamento">Reservar nossa data</a></p>
+      </div>
+      <div class="calendario">
+        <h3>Quando é o casamento?</h3>
+        <p class="dica">A estrutura é reservada por data. Toquem no mês para pedir o orçamento.</p>
+        <div class="anos" id="anos" role="group" aria-label="Ano do casamento"></div>
+        <div class="dias meses" id="dias"></div>
+        <p class="legenda"><i></i> Meses de verão na Bahia</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao galeria-sec" id="galeria" aria-labelledby="t-galeria">
+    <div class="wrap gal-topo">
+      <div>
+        <h2 id="t-galeria">Galeria de eventos.</h2>
+        <p class="lead">Casamentos e eventos que a Arena estruturou na região, da montagem à festa pronta.</p>
+      </div>
+      <div class="gal-nav">
+        <button type="button" id="galAnt" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="galProx" aria-label="Próximas fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="gal-trilho" id="galTrilho" tabindex="0" aria-label="Fotos e vídeos de eventos, arraste para o lado">
+        <button type="button" class="gal-item" data-i="0" aria-label="Ampliar foto: Cerimônia com altar de flores brancas e vista para o mar"><img src="../img/galeria/cerimonia.jpg" alt="Cerimônia com altar de flores brancas e vista para o mar" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item gal-video" data-i="1" data-video="../video/galeria/tenda-dia.mp4" aria-label="Ampliar vídeo: Tenda montada de dia com mesas, bar e plantas"><video muted loop playsinline preload="none" poster="../video/galeria/tenda-dia.jpg" aria-label="Tenda montada de dia com mesas, bar e plantas"><source src="../video/galeria/tenda-dia.mp4" type="video/mp4"></video><img src="../video/galeria/tenda-dia.jpg" alt="Tenda montada de dia com mesas, bar e plantas" hidden></button>
+        <button type="button" class="gal-item" data-i="2" aria-label="Ampliar foto: Padrinhos e madrinhas brindam com os noivos sob a tenda iluminada"><img src="../img/galeria/brinde-tenda.jpg" alt="Padrinhos e madrinhas brindam com os noivos sob a tenda iluminada" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item largo" data-i="3" aria-label="Ampliar foto: Tenda com tecidos brancos esvoaçantes sobre mesa posta no jardim"><img src="../img/galeria/tenda-tecidos.jpg" alt="Tenda com tecidos brancos esvoaçantes sobre mesa posta no jardim" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item gal-video" data-i="4" data-video="../video/galeria/globos.mp4" aria-label="Ampliar vídeo: Globos espelhados e luzes no salão antes da festa"><video muted loop playsinline preload="none" poster="../video/galeria/globos.jpg" aria-label="Globos espelhados e luzes no salão antes da festa"><source src="../video/galeria/globos.mp4" type="video/mp4"></video><img src="../video/galeria/globos.jpg" alt="Globos espelhados e luzes no salão antes da festa" hidden></button>
+        <button type="button" class="gal-item" data-i="5" aria-label="Ampliar foto: Mesa de jantar sob tecidos iluminados com a banda ao fundo"><img src="../img/galeria/jantar-noite.jpg" alt="Mesa de jantar sob tecidos iluminados com a banda ao fundo" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item gal-video" data-i="6" data-video="../video/galeria/sax-luzes.mp4" aria-label="Ampliar vídeo: Saxofonista com feixes de luz no palco sob a tenda"><video muted loop playsinline preload="none" poster="../video/galeria/sax-luzes.jpg" aria-label="Saxofonista com feixes de luz no palco sob a tenda"><source src="../video/galeria/sax-luzes.mp4" type="video/mp4"></video><img src="../video/galeria/sax-luzes.jpg" alt="Saxofonista com feixes de luz no palco sob a tenda" hidden></button>
+        <button type="button" class="gal-item" data-i="7" aria-label="Ampliar foto: Lounge sob tenda com luminárias de palha, bar e flores brancas"><img src="../img/galeria/lounge.jpg" alt="Lounge sob tenda com luminárias de palha, bar e flores brancas" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item" data-i="8" aria-label="Ampliar foto: Tenda montada no jardim com mesas, lounge e vista para o mar"><img src="../img/galeria/tenda-jardim.jpg" alt="Tenda montada no jardim com mesas, lounge e vista para o mar" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item gal-video" data-i="9" data-video="../video/galeria/banda-noite.mp4" aria-label="Ampliar vídeo: Banda tocando no palco com feixes de luz roxos"><video muted loop playsinline preload="none" poster="../video/galeria/banda-noite.jpg" aria-label="Banda tocando no palco com feixes de luz roxos"><source src="../video/galeria/banda-noite.mp4" type="video/mp4"></video><img src="../video/galeria/banda-noite.jpg" alt="Banda tocando no palco com feixes de luz roxos" hidden></button>
+        <button type="button" class="gal-item largo" data-i="10" aria-label="Ampliar foto: Festa à noite sob tenda iluminada, com convidados e mesas postas"><img src="../img/galeria/festa-noite.jpg" alt="Festa à noite sob tenda iluminada, com convidados e mesas postas" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item" data-i="11" aria-label="Ampliar foto: Pista de dança com globos espelhados, feixes de luz e painel de LED"><img src="../img/galeria/pista.jpg" alt="Pista de dança com globos espelhados, feixes de luz e painel de LED" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item gal-video" data-i="12" data-video="../video/galeria/pista-danca.mp4" aria-label="Ampliar vídeo: Cantor no palco com iluminação azul durante a festa"><video muted loop playsinline preload="none" poster="../video/galeria/pista-danca.jpg" aria-label="Cantor no palco com iluminação azul durante a festa"><source src="../video/galeria/pista-danca.mp4" type="video/mp4"></video><img src="../video/galeria/pista-danca.jpg" alt="Cantor no palco com iluminação azul durante a festa" hidden></button>
+        <button type="button" class="gal-item" data-i="13" aria-label="Ampliar foto: Palco com bateria, som e iluminação sob tenda"><img src="../img/galeria/palco-tenda.jpg" alt="Palco com bateria, som e iluminação sob tenda" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item gal-video" data-i="14" data-video="../video/galeria/painel-mesa.mp4" aria-label="Ampliar vídeo: Painel de LED da Arena e mesa de som no palco"><video muted loop playsinline preload="none" poster="../video/galeria/painel-mesa.jpg" aria-label="Painel de LED da Arena e mesa de som no palco"><source src="../video/galeria/painel-mesa.mp4" type="video/mp4"></video><img src="../video/galeria/painel-mesa.jpg" alt="Painel de LED da Arena e mesa de som no palco" hidden></button>
+        <button type="button" class="gal-item gal-video" data-i="15" data-video="../video/galeria/tenda-bar.mp4" aria-label="Ampliar vídeo: Tenda à beira-mar com mesas altas e bar montados"><video muted loop playsinline preload="none" poster="../video/galeria/tenda-bar.jpg" aria-label="Tenda à beira-mar com mesas altas e bar montados"><source src="../video/galeria/tenda-bar.mp4" type="video/mp4"></video><img src="../video/galeria/tenda-bar.jpg" alt="Tenda à beira-mar com mesas altas e bar montados" hidden></button>
+        <button type="button" class="gal-item" data-i="16" aria-label="Ampliar foto: Equipe da Arena finalizando a montagem do palco na tenda à beira-mar"><img src="../img/galeria/montagem-praia.jpg" alt="Equipe da Arena finalizando a montagem do palco na tenda à beira-mar" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item" data-i="17" aria-label="Ampliar foto: Equipe da Arena montando o piso de madeira no gramado"><img src="../img/galeria/montagem.jpg" alt="Equipe da Arena montando o piso de madeira no gramado" loading="lazy" draggable="false"></button>
+        <button type="button" class="gal-item" data-i="18" aria-label="Ampliar foto: Equipe da Arena forrando o tablado do palco"><img src="../img/galeria/detalhe.jpg" alt="Equipe da Arena forrando o tablado do palco" loading="lazy" draggable="false"></button>
+    </div>
+  </section>
+  <div class="gal-zoom" id="galZoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button type="button" class="gal-fechar" id="galFechar" aria-label="Fechar">×</button>
+    <button type="button" class="gal-seta ant" id="galZAnt" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <img id="galZImg" alt="">
+    <video id="galZVid" muted loop playsinline hidden></video>
+    <button type="button" class="gal-seta prox" id="galZProx" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+    <p class="gal-legenda" id="galZLeg"></p>
+  </div>
+
+  <section class="secao depo" id="depoimentos" aria-labelledby="t-depo">
+    <div class="wrap">
+      <h2 id="t-depo">Quem já casou com a Arena.</h2>
+      <p class="lead">Vídeos e comentários de noivas e noivos nas publicações da Arena no Instagram.</p>
+      <div class="depo-lista" id="depoLista" aria-label="Depoimentos em vídeo"></div>
+    </div>
+    <div class="coments" id="coments" aria-label="Comentários de clientes no Instagram"></div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-passos">
+    <div class="wrap">
+      <h2 id="t-passos">Do primeiro contato ao grande dia.</h2>
+      <ol class="passos">
+        <li><h3>Vocês contam sobre o casamento</h3><p>Data, local, número de convidados e o que imaginam para o dia. Leva dois minutos no formulário.</p></li>
+        <li><h3>Criamos o projeto da estrutura</h3><p>Entendemos o sonho de vocês e dimensionamos tudo para o local e o número de convidados.</p></li>
+        <li><h3>Executamos tudo no dia</h3><p>Nossa equipe chega antes, deixa tudo pronto, acompanha da cerimônia à festa e recolhe a estrutura no fim.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao insta" aria-labelledby="t-insta">
+    <div class="wrap insta-grid">
+      <div>
+        <h2 id="t-insta">Veja mais casamentos no nosso Instagram.</h2>
+        <p class="arroba"><a href="https://www.instagram.com/grupoarenaeventos/" target="_blank" rel="noopener">@grupoarenaeventos</a></p>
+        <p>Bastidores e casamentos que a Arena estruturou na região.</p>
+        <a class="btn" id="btnInsta" href="https://www.instagram.com/grupoarenaeventos/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#0A0A0A"/></svg>Seguir no Instagram</a>
+      </div>
+      <div class="feed"><a href="https://www.instagram.com/grupoarenaeventos/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Cerimônia à beira-mar"><img src="../img/galeria/cerimonia.jpg" alt="" loading="lazy"></a><a href="https://www.instagram.com/grupoarenaeventos/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Tenda com tecidos"><img src="../img/galeria/tenda-tecidos.jpg" alt="" loading="lazy"></a><a href="https://www.instagram.com/grupoarenaeventos/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Jantar sob a tenda"><img src="../img/galeria/jantar-noite.jpg" alt="" loading="lazy"></a><a href="https://www.instagram.com/grupoarenaeventos/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Lounge do casamento"><img src="../img/galeria/lounge.jpg" alt="" loading="lazy"></a><a href="https://www.instagram.com/grupoarenaeventos/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Tenda no jardim"><img src="../img/galeria/tenda-jardim.jpg" alt="" loading="lazy"></a><a href="https://www.instagram.com/grupoarenaeventos/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Festa à noite"><img src="../img/galeria/festa-noite.jpg" alt="" loading="lazy"></a></div>
+    </div>
+  </section>
+
+  <section class="secao orcamento" id="orcamento" aria-labelledby="t-orc">
+    <div class="wrap orc-grid">
+      <div>
+        <h2 id="t-orc">Peçam o orçamento do casamento.</h2>
+        <p class="lead">Respondemos pelo WhatsApp com uma proposta para a estrutura do casamento de vocês.</p>
+        <p class="alt-zap">Prefere conversar direto? <a id="zapForm" href="#">Chame no WhatsApp</a></p>
+      </div>
+
+      <div>
+        <form id="form" novalidate>
+          <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
+          <div class="campo"><label for="telefone">WhatsApp</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(73) 99999-9999" required></div>
+          <div class="campo"><label for="mes">Mês do casamento</label>
+            <select id="mes" name="mes" required><option value="">Escolha o mês</option></select></div>
+          <div class="campo"><label for="data">Data exata <span class="opc">(se já tiverem)</span></label><input id="data" name="data" type="date"></div>
+          <div class="campo"><label for="convidados">Número de convidados</label>
+            <select id="convidados" name="convidados" required>
+              <option value="">Escolha uma faixa</option>
+              <option>Até 50</option><option>51 a 100</option><option>101 a 200</option><option>201 a 500</option><option>Mais de 500</option>
+            </select></div>
+          <div class="campo"><label for="local">Cidade</label>
+            <select id="local" name="local" required>
+              <option value="">Escolha a cidade</option>
+              <option>Porto Seguro</option><option>Arraial d'Ajuda</option><option>Trancoso</option><option>Caraíva</option><option>Santo André</option><option>Outra</option>
+            </select></div>
+          <div class="campo cheia"><label for="espaco">Local da cerimônia ou da festa <span class="opc">(opcional)</span></label><input id="espaco" name="espaco" placeholder="Ex.: nome da pousada, casa ou praia"></div>
+          <fieldset>
+            <legend>O que você precisa? <span class="opc">(marque quantos quiser)</span></legend>
+            <div class="marcar">
+              <label><input type="checkbox" name="servicos" value="Sonorização"><span>Sonorização</span></label>
+              <label><input type="checkbox" name="servicos" value="Iluminação"><span>Iluminação</span></label>
+              <label><input type="checkbox" name="servicos" value="Palco"><span>Palco</span></label>
+              <label><input type="checkbox" name="servicos" value="Tendas"><span>Tendas</span></label>
+              <label><input type="checkbox" name="servicos" value="Painel de LED"><span>Painel de LED</span></label>
+              <label><input type="checkbox" name="servicos" value="Brigadista"><span>Brigadista</span></label>
+              <label><input type="checkbox" name="servicos" value="Outros" id="chkOutros" aria-controls="campoOutros" aria-expanded="false"><span>Outros</span></label>
+              <label><input type="checkbox" name="servicos" value="Ainda não sei"><span>Ainda não sei</span></label>
+            </div>
+            <div class="outros" id="campoOutros" hidden>
+              <label for="outros">Quais outros serviços?</label>
+              <input id="outros" name="outros" maxlength="200" placeholder="Ex.: pista de dança, gerador, mesas e cadeiras">
+            </div>
+          </fieldset>
+          <p class="erro" id="erro" role="alert"></p>
+          <div class="enviar">
+            <button class="btn" type="submit" id="botao">Enviar pedido de orçamento</button>
+            <p class="privacidade">Usamos seus dados só para responder este pedido.</p>
+          </div>
+        </form>
+
+        <div class="sucesso" id="sucesso" role="status" tabindex="-1">
+          <h3>Pedido de orçamento enviado.</h3>
+          <p>Nossa equipe vai chamar vocês no WhatsApp em breve. Se quiserem adiantar a conversa, é só chamar agora.</p>
+          <a class="btn" id="zapSucesso" href="#">Abrir WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap rod">
+    <div><img src="../logo-arena.png" alt="Grupo Arena" width="130" height="21" style="margin-bottom:12px"><p class="frase">Seu sonho em boas mãos.</p></div>
+    <nav aria-label="Rodapé">
+      <a href="https://instagram.com/grupoarenaeventos" target="_blank" rel="noopener">Instagram</a>
+      <a id="zapRodape" href="#">WhatsApp</a>
+      <a href="/politica-de-privacidade">Política de privacidade</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ---- WhatsApp com mensagem que identifica a campanha ---- */
+const ZAP = '5573999090909';
+const msgZap = 'Olá! Vim pela página de casamento da Arena Eventos e quero um orçamento.';
+const linkZap = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msgZap);
+['zapTopo','zapForm','zapRodape'].forEach(id => { const a = document.getElementById(id); a.href = linkZap; a.target = '_blank'; a.rel = 'noopener'; });
+
+/* ---- Escolha do mês: preenche o formulário ---- */
+(function(){
+  const NOMES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const hoje = new Date(); const ano0 = hoje.getFullYear(), mes0 = hoje.getMonth();
+  const anos = [ano0, ano0 + 1, ano0 + 2];
+  const sel = document.getElementById('mes');
+  anos.forEach(a => NOMES.forEach((n, m) => { if (a === ano0 && m < mes0) return; const o = document.createElement('option'); o.value = n + ' de ' + a; o.textContent = n + ' de ' + a; sel.appendChild(o); }));
+  sel.insertAdjacentHTML('beforeend', '<option value="Ainda não definimos">Ainda não definimos</option>');
+  const caixaAnos = document.getElementById('anos'), grade = document.getElementById('dias');
+  let anoAtual = mes0 >= 9 ? ano0 + 1 : ano0;
+  const desenha = () => {
+    caixaAnos.innerHTML = anos.map(a => '<button type="button" data-ano="' + a + '" aria-pressed="' + (a === anoAtual) + '">' + a + '</button>').join('');
+    grade.innerHTML = NOMES.map((n, m) => {
+      const passou = anoAtual === ano0 && m < mes0;
+      const verao = m === 11 || m <= 2;
+      return '<button type="button" data-mes="' + n + ' de ' + anoAtual + '"' + (verao ? ' class="cheio"' : '') + (passou ? ' disabled' : '') + ' aria-label="' + n + ' de ' + anoAtual + (verao ? ', verão' : '') + '">' + n.slice(0, 3) + '</button>';
+    }).join('');
+  };
+  desenha();
+  caixaAnos.addEventListener('click', e => { const b = e.target.closest('[data-ano]'); if (!b) return; anoAtual = +b.dataset.ano; desenha(); });
+  grade.addEventListener('click', e => {
+    const b = e.target.closest('button[data-mes]'); if (!b || b.disabled) return;
+    grade.querySelectorAll('.escolhido').forEach(x => x.classList.remove('escolhido'));
+    b.classList.add('escolhido');
+    sel.value = b.dataset.mes;
+    const caixa = sel.closest('.campo'); caixa.classList.add('destaque');
+    setTimeout(() => caixa.classList.remove('destaque'), 2500);
+    (window.dataLayer = window.dataLayer || []).push({ event:'calendario_mes', mes_casamento: b.dataset.mes });
+    if (window.irPara) window.irPara('#orcamento'); else document.getElementById('orcamento').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => document.getElementById('nome').focus({ preventScroll: true }), 600);
+  });
+})();
+
+/* ---- Depoimentos em vídeo ----
+   Para adicionar: copie uma linha e troque os dados.
+   video: caminho de um .mp4 hospedado junto da página (ex.: 'videos/isabel.mp4')  OU
+   drive: ID do arquivo no Google Drive (o arquivo precisa estar compartilhado como "Qualquer pessoa com o link").
+   capa: imagem opcional exibida antes do play (ex.: 'img/capa-isabel.jpg'). */
+/* ---- Vídeos do Instagram da Arena (reels) ---- */
+const DEPOIMENTOS = [
+  { reel:'DYctGNWuUgb', nome:'Alisson, noivo', evento:'Agradecendo a equipe da Arena pelo casamento' },
+  { reel:'DaHAcisNhlf', nome:'@anamenezesfit', evento:'Casamento da influenciadora, com 1,7 milhão de seguidores' }
+];
+/* ---- Comentários reais do Instagram da Arena ----
+   p = código do post (instagram.com/reel/CÓDIGO), c = curtido pela Arena */
+const COMENTARIOS = [
+  { u:'brunapaollaf', p:'DPzFdi4jlPO', c:true, t:'Foi lindo demais 😍 Equipe comprometida com muito profissionalismo e uma entrega de excelência! Nosso dia foi memorável e vocês tem grande parte nisso! Gratidão 🙏🏻✨' },
+  { u:'nathalynvs', p:'DW4F4MmjiNJ', t:'Eu tive os melhores ao meu lado no meu grande dia ❤️😍' },
+  { u:'dragracielamiranda', p:'DgNQ8haxhp4', v:true, t:'Foi tudo perfeito 🥹 Vocês foram impecável em todos os detalhes! Vai ficar marcado na memória essa noite perfeita ❤️ obrigada pela entrega, foi lindo' },
+  { u:'biancadebritto', p:'DSDks_eESyW', c:true, t:'Tudo impecável. Vocês são top!!!!!' },
+  { u:'azevedolorrana', p:'DQCxXUMDqra', c:true, t:'Ficou muito mais bonito do que eu imaginei. Você entrega muito mais do que um sonho. Você elevou todas as minhas expectativas.' },
+  { u:'drajuliarodrigsm', p:'DdTtw2pRGy0', t:'Foi tudo maravilhoso! Obrigada @grupoarenaeventos! 🤍' },
+  { u:'othalysbaiao', p:'DeKmZsuy1vP', t:'Obrigado por fazer parte desse dia tão especial para nós. Somos imensamente gratos a toda a equipe por todo o carinho e dedicação! ❤️' },
+  { u:'ludialmeida', p:'DVg9Qd1jvId', t:'Arrasaram demais! Tudo impecável. 👏🏽🎉' },
+  { u:'azevedolorrana', p:'DQCxXUMDqra', c:true, t:'Vocês foram SENSACIONAIS entregaram TUDO e com uma qualidade e profissionalismo impecável. Minha eterna gratidão e admiração. 🙏🏾🤎' },
+  { u:'babimagalhaesoficial', p:'DYbBGlaOfOC', v:true, c:true, t:'👏👏👏👏 Tudo perfeito 😍😍' },
+  { u:'carolinalara_bahiaweddinghub', p:'DOWM_8wjnny', c:true, t:'PARABÉNS E OBRIGADA PELA ENTREGA 👏🏻 ME SURPREENDERAM, FOI INCRÍVEL!!! BORA PARA OS PRÓXIMOS!!!' },
+  { u:'isabelaacfreitas', p:'DczDGPSPlV0', c:true, t:'Foi lindo demais 😍❤️' }
+];
+const escH = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(function(){
+  const selo = '<svg viewBox="0 0 24 24" aria-label="conta verificada"><path fill="#3897F0" d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.2 3.2 1.2 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.3 13 2.1 9.8l3-1.7.9-3.3 3.4.4z"/><path fill="#fff" d="M10.6 15.6l-3.2-3.2 1.4-1.4 1.8 1.8 4.6-4.6 1.4 1.4z"/></svg>';
+  const ig = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>';
+  const coracao = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF3040" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+  const card = c => '<figure class="coment"><blockquote>' + escH(c.t) + '</blockquote>' +
+    (c.c ? '<p class="coment-curtido">' + coracao + 'Curtido pela Arena</p>' : '') +
+    '<figcaption class="coment-autor"><img class="coment-avatar" src="../img/av/' + escH(c.u) + '.jpg" alt="" loading="lazy" width="40" height="40"><span class="coment-info"><span class="coment-nome">@' + escH(c.u) + (c.v ? selo : '') + '</span>' +
+    (c.p ? '<a class="coment-fonte" href="https://www.instagram.com/reel/' + escH(c.p) + '/" target="_blank" rel="noopener">' + ig + 'Ver no Instagram</a>' : '<span class="coment-fonte">' + ig + 'Comentário no Instagram</span>') +
+    '</span></figcaption></figure>';
+  const meio = Math.ceil(COMENTARIOS.length / 2);
+  const linhas = [COMENTARIOS.slice(0, meio), COMENTARIOS.slice(meio)];
+  const box = document.getElementById('coments');
+  box.innerHTML = linhas.map(l => '<div class="coments-linha" tabindex="0" aria-label="Comentários, arraste para o lado">' + l.map(card).join('') + '</div>').join('') + '<p class="coments-dica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>Arraste para ler os comentários</p>';
+  /* sem rolagem automática: o dedo usa a rolagem nativa; no computador, arrastar com o mouse */
+  box.querySelectorAll('.coments-linha').forEach(el => {
+    let arr = null, moveu = false;
+    el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; arr = { x: e.clientX, s: el.scrollLeft }; moveu = false; el.classList.add('arrastando'); });
+    addEventListener('pointermove', e => { if (!arr) return; const dx = e.clientX - arr.x; if (Math.abs(dx) > 4) moveu = true; el.scrollLeft = arr.s - dx; });
+    addEventListener('pointerup', () => { if (!arr) return; arr = null; el.classList.remove('arrastando'); });
+    el.addEventListener('click', e => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+  });
+  box.addEventListener('click', e => { if (e.target.closest('.coment-fonte[href]')) (window.dataLayer = window.dataLayer || []).push({ event:'clique_comentario_instagram' }); });
+})();
+/* ---- Vídeos: o próprio player do Instagram, com a capa do reel ---- */
+(function(){
+  const lista = document.getElementById('depoLista');
+  if (!DEPOIMENTOS.length) return;
+  lista.innerHTML = DEPOIMENTOS.map(d => '<article class="depo-card"><div class="depo-video depo-ig"><iframe src="https://www.instagram.com/reel/' + encodeURIComponent(d.reel) + '/embed/" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen scrolling="no" title="Vídeo: ' + escH(d.nome) + '"></iframe></div><div><h3>' + escH(d.nome) + '</h3><p>' + escH(d.evento) + '</p></div></article>').join('');
+})();
+/* ---- Foto com pontos: cada ponto mostra um serviço ---- */
+(function(){
+  const itens = {
+    iluminacao: { nome:'Iluminação', servico:'Iluminação', txt:'Refletores, feixes de luz e iluminação de ambiente para o altar, o jantar e a pista depois que o sol se põe.', uso:'casamentos ao pôr do sol, festas à noite' },
+    tenda: { nome:'Tenda', servico:'Tendas', txt:'Cobertura que protege os convidados do sol e da chuva e ainda serve de base para a iluminação da festa.', uso:'casamento na praia, jardim, áreas abertas' },
+    som: { nome:'Sonorização', servico:'Sonorização', txt:'Caixas, mesa de som e técnico acompanhando o casamento, dos votos na cerimônia à pista cheia.', uso:'cerimônia, festa com banda ou DJ' },
+    palco: { nome:'Palco', servico:'Palco', txt:'Palco no tamanho certo para a banda, o DJ e as apresentações durante a festa.', uso:'banda ao vivo, DJ, apresentações' }
+  };
+  const conteudo = document.getElementById('explorarConteudo');
+  const pontos = document.querySelectorAll('.ponto');
+  if (!conteudo || !pontos.length) return;
+  pontos.forEach(p => p.addEventListener('click', () => {
+    const it = itens[p.dataset.ponto];
+    pontos.forEach(x => { x.classList.toggle('ativo', x === p); x.setAttribute('aria-pressed', x === p); });
+    conteudo.innerHTML = '<h3>' + it.nome + '</h3><p>' + it.txt + '</p><p class="uso"><b>Ideal para</b>' + it.uso + '</p>' +
+      '<button type="button" class="btn" data-servico="' + it.servico + '"><span class="btn__txt" data-txt="Quero ' + it.nome.toLowerCase() + ' no casamento">Quero ' + it.nome.toLowerCase() + ' no casamento</span></button>';
+    conteudo.classList.remove('troca'); void conteudo.offsetWidth; conteudo.classList.add('troca');
+    if (matchMedia('(max-width: 860px)').matches) {
+      const r = conteudo.getBoundingClientRect();
+      if (r.bottom > innerHeight - 90) scrollBy({ top: r.bottom - innerHeight + 110, behavior: 'smooth' });
+    }
+    (window.dataLayer = window.dataLayer || []).push({ event:'ponto_estrutura', item: it.nome });
+  }));
+  conteudo.addEventListener('click', e => {
+    const b = e.target.closest('[data-servico]'); if (!b) return;
+    const chk = document.querySelector('[name=servicos][value="' + b.dataset.servico + '"]');
+    if (chk) chk.checked = true;
+    if (window.irPara) window.irPara('#orcamento'); else document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+document.querySelectorAll('a[href*="instagram.com"]').forEach(a => a.addEventListener('click', () => (window.dataLayer = window.dataLayer || []).push({ event:'clique_instagram' })));
+
+/* ---- Galeria de eventos: arrastar, setas e foto ampliada ---- */
+(function(){
+  const tr = document.getElementById('galTrilho'); if (!tr) return;
+  const itens = [...tr.querySelectorAll('.gal-item')];
+  const passo = () => itens[0].offsetWidth + 16;
+  document.getElementById('galAnt').onclick = () => tr.scrollBy({ left: -passo() * 2, behavior: 'smooth' });
+  document.getElementById('galProx').onclick = () => tr.scrollBy({ left: passo() * 2, behavior: 'smooth' });
+  let arr = null, moveu = false;
+  tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; arr = { x: e.clientX, s: tr.scrollLeft }; moveu = false; });
+  addEventListener('pointermove', e => { if (!arr) return; const dx = e.clientX - arr.x; if (Math.abs(dx) > 5) { moveu = true; tr.classList.add('arrastando'); } tr.scrollLeft = arr.s - dx; });
+  addEventListener('pointerup', () => { if (!arr) return; arr = null; tr.classList.remove('arrastando'); });
+  const z = document.getElementById('galZoom'), zi = document.getElementById('galZImg'), zl = document.getElementById('galZLeg');
+  let atual = 0, origem = null;
+  const zv = document.getElementById('galZVid');
+  const mostra = i => { atual = (i + itens.length) % itens.length; const it = itens[atual], im = it.querySelector('img');
+    if (it.dataset.video) { zi.hidden = true; zi.removeAttribute('src'); zv.hidden = false; zv.poster = im.src; zv.src = it.dataset.video; zv.play().catch(() => {}); }
+    else { zv.pause(); zv.hidden = true; zv.removeAttribute('src'); zi.hidden = false; zi.src = im.src; zi.alt = im.alt; }
+    zl.textContent = im.alt; };
+  /* vídeos da trilha: só tocam quando aparecem na tela */
+  const vids = tr.querySelectorAll('video');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '0px 200px' });
+    vids.forEach(v => io.observe(v));
+  }
+  const abre = i => { origem = document.activeElement; mostra(i); z.hidden = false; window.__lenis?.stop(); document.getElementById('galFechar').focus(); (window.dataLayer = window.dataLayer || []).push({ event:'galeria_foto' }); };
+  const fecha = () => { zv.pause(); zv.removeAttribute('src'); z.hidden = true; window.__lenis?.start(); origem?.focus(); };
+  tr.addEventListener('click', e => { const b = e.target.closest('.gal-item'); if (!b) return; if (moveu) { moveu = false; return; } abre(+b.dataset.i); });
+  document.getElementById('galFechar').onclick = fecha;
+  document.getElementById('galZAnt').onclick = () => mostra(atual - 1);
+  document.getElementById('galZProx').onclick = () => mostra(atual + 1);
+  z.addEventListener('click', e => { if (e.target === z) fecha(); });
+  addEventListener('keydown', e => { if (z.hidden) return; if (e.key === 'Escape') fecha(); if (e.key === 'ArrowLeft') mostra(atual - 1); if (e.key === 'ArrowRight') mostra(atual + 1); });
+  let tx = null; z.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+  z.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) mostra(atual + (d < 0 ? 1 : -1)); tx = null; });
+})();
+
+/* ---- Máscara simples de telefone ---- */
+const tel = document.getElementById('telefone');
+tel.addEventListener('input', () => {
+  let v = tel.value.replace(/\D/g, '').slice(0, 11);
+  if (v.length > 6) v = '(' + v.slice(0,2) + ') ' + v.slice(2, v.length - 4) + '-' + v.slice(-4);
+  else if (v.length > 2) v = '(' + v.slice(0,2) + ') ' + v.slice(2);
+  tel.value = v;
+});
+
+/* ---- "Outros" abre um campo para a pessoa escrever ---- */
+const chkOutros = document.getElementById('chkOutros');
+const caixaOutros = document.getElementById('campoOutros');
+const campoOutros = document.getElementById('outros');
+chkOutros.addEventListener('change', () => {
+  caixaOutros.hidden = !chkOutros.checked;
+  chkOutros.setAttribute('aria-expanded', chkOutros.checked);
+  if (chkOutros.checked) campoOutros.focus(); else campoOutros.value = '';
+});
+
+/* ---- Envio do formulário para /api/lead (Kommo) ---- */
+const form = document.getElementById('form');
+const erro = document.getElementById('erro');
+const botao = document.getElementById('botao');
+const utm = Object.fromEntries(new URLSearchParams(location.search));
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  erro.classList.remove('ver');
+  const faltando = [...form.querySelectorAll('[required]')].filter(c => !c.value.trim());
+  const digitos = tel.value.replace(/\D/g, '');
+  if (faltando.length) { mostrarErro('Preencha ' + rotulo(faltando[0]) + ' para enviar o pedido.'); faltando[0].focus(); return; }
+  if (digitos.length < 10) { mostrarErro('Digite o WhatsApp com DDD, por exemplo (73) 99999-9999.'); tel.focus(); return; }
+  if (chkOutros.checked && !campoOutros.value.trim()) { mostrarErro('Escreva quais outros serviços você precisa.'); campoOutros.focus(); return; }
+
+  const dados = Object.fromEntries(new FormData(form));
+  dados.servicos = [...form.querySelectorAll('[name=servicos]:checked')].map(c => c.value);
+  dados.telefone = '+55' + digitos;
+  dados.utm = utm;
+  dados.pagina = location.href;
+  dados.lp = 'casamento';
+  dados.tipo = 'Casamento';
+
+  botao.disabled = true; botao.textContent = 'Enviando…';
+  try {
+    const r = await fetch('/api/lead', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(dados) });
+    if (!r.ok) throw new Error();
+    (window.dataLayer = window.dataLayer || []).push({ event:'lead_casamento', mes_casamento: dados.mes, convidados: dados.convidados });
+    form.style.display = 'none';
+    const s = document.getElementById('sucesso');
+    document.getElementById('zapSucesso').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Olá! Sou ' + dados.nome + ', acabei de pedir orçamento pela página de casamento (' + dados.mes + ', ' + dados.convidados + ' convidados).');
+    document.getElementById('zapSucesso').target = '_blank';
+    s.classList.add('ver'); s.focus();
+  } catch {
+    mostrarErro('Não conseguimos enviar agora. Tente de novo ou chame a gente no WhatsApp.');
+    botao.disabled = false; botao.textContent = 'Enviar pedido de orçamento';
+  }
+});
+function mostrarErro(t){ erro.textContent = t; erro.classList.add('ver'); }
+function rotulo(c){ return '"' + document.querySelector('label[for=' + c.id + ']').textContent.trim().toLowerCase() + '"'; }
+</script>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="../efeitos.js"></script>
+</body>
+</html>
